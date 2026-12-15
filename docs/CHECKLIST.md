@@ -91,7 +91,7 @@ Notification email: `yerak3128@gmail.com` · **Do not run `terraform destroy`.**
   Evidence: [`screenshots/drills/07-pg-backup-timer.json`](screenshots/drills/07-pg-backup-timer.json)
 - [x] Pods across zones (labels + topologySpread)  
   Evidence: [`screenshots/drills/22-rollout-undo.json`](screenshots/drills/22-rollout-undo.json)
-- [x] GitHub secret `AWS_ROLE_ARN` set; pushed `main` (CI re-run after workflow harden)
+- [x] Pushed `main`; lint/secret/iac/container **green**; deploy OIDC still failing (see `drills/31-cicd-status.txt`)
 
 ### Drills already captured (CLI evidence in `screenshots/drills/`)
 

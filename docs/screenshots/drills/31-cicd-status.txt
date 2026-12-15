@@ -1,0 +1,14 @@
+﻿CI/CD evidence (2026-12-15)
+Repo: https://github.com/ValleY225/Cloud-Final
+Latest run: https://github.com/ValleY225/Cloud-Final/actions/runs/49546322136
+
+Jobs:
+- lint-test: success
+- secret-scan: success
+- iac-scan: success
+- container: success
+- deploy: failure at Configure AWS credentials (OIDC) — AssumeRoleWithWebIdentity
+  Role: arn:aws:iam::018326345020:role/ci-yerassyl-kaiypov-4069-gha-role
+  Trust pinned to repo:ValleY225/Cloud-Final:ref:refs/heads/main (+ TagSession)
+  Action needed: open the deploy job log while signed into GitHub to read the exact STS error,
+  then confirm no SCP blocks oidc, and that AWS_ROLE_ARN secret (if used) has no quotes/whitespace.
