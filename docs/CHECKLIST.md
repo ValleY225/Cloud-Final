@@ -104,7 +104,7 @@ Notification email: `yerak3128@gmail.com` · **Do not run `terraform destroy`.**
 - [x] CloudWatch dashboard resource + 4 alarms exist; log *groups* exist  
 - [x] JSON app (+ sample PG) logs shipped to CloudWatch log groups  
   Evidence: [`screenshots/drills/26-pod-logs-ssm.json`](screenshots/drills/26-pod-logs-ssm.json), [`27-logs-insights-request-id.json`](screenshots/drills/27-logs-insights-request-id.json)
-- [x] Spiky load: HPA rose to **~50%/60%**; replicas stayed at 2 (threshold not crossed long enough for scale-out)  
+- [x] Spiky load: HPA scaled **2 → 4** replicas (cpu peaked **113%/60%**)  
   Evidence: [`screenshots/drills/28-load-hpa.txt`](screenshots/drills/28-load-hpa.txt), [`30-load-after-cpu-patch.txt`](screenshots/drills/30-load-after-cpu-patch.txt)
 - [x] Presigned URL: HTTP 200 then after 5s expiry **403 Request has expired**  
   Evidence: [`screenshots/drills/25-presigned-url.txt`](screenshots/drills/25-presigned-url.txt)

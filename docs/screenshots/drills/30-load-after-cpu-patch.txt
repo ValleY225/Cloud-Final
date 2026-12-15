@@ -1,0 +1,26 @@
+load2 start 2026-12-15T17:36:19.1290817+05:00
+--- mid ---
+NAME                REFERENCE                      TARGETS         MINPODS   MAXPODS   REPLICAS   AGE research-datasets   Deployment/research-datasets   cpu: 113%/60%   2         6         3          143m NAME                                 READY   STATUS    RESTARTS   AGE research-datasets-6c77b7f6db-6466p   1/1     Running   0          2m16s research-datasets-6c77b7f6db-8qktn   1/1     Running   0          31s research-datasets-6c77b7f6db-ffkxd   0/1     Running   0          1s research-datasets-6c77b7f6db-zx2c6   1/1     Running   0          2m28s NAME                                 CPU(cores)   MEMORY(bytes)    research-datasets-6c77b7f6db-6466p   53m          88Mi             research-datasets-6c77b7f6db-8qktn   100m         86Mi             research-datasets-6c77b7f6db-zx2c6   60m          88Mi             
+worker ok=143 fail=0
+worker ok=143 fail=0
+worker ok=142 fail=0
+worker ok=143 fail=0
+worker ok=143 fail=0
+worker ok=143 fail=0
+worker ok=142 fail=0
+worker ok=143 fail=0
+worker ok=141 fail=0
+worker ok=142 fail=0
+worker ok=143 fail=0
+worker ok=142 fail=0
+worker ok=143 fail=0
+worker ok=143 fail=0
+worker ok=143 fail=0
+worker ok=143 fail=0
+worker ok=143 fail=0
+worker ok=143 fail=0
+worker ok=143 fail=0
+worker ok=143 fail=0
+--- end ---
+NAME                REFERENCE                      TARGETS        MINPODS   MAXPODS   REPLICAS   AGE research-datasets   Deployment/research-datasets   cpu: 62%/60%   2         6         4          145m NAME                                 READY   STATUS    RESTARTS   AGE research-datasets-6c77b7f6db-6466p   1/1     Running   0          4m29s research-datasets-6c77b7f6db-8qktn   1/1     Running   0          2m44s research-datasets-6c77b7f6db-ffkxd   1/1     Running   0          2m14s research-datasets-6c77b7f6db-zx2c6   1/1     Running   0          4m41s NAME                                 CPU(cores)   MEMORY(bytes)    research-datasets-6c77b7f6db-6466p   18m          88Mi             research-datasets-6c77b7f6db-8qktn   64m          90Mi             research-datasets-6c77b7f6db-ffkxd   21m          87Mi             research-datasets-6c77b7f6db-zx2c6   11m          89Mi             
+load2 end 2026-12-15T17:39:58.1362439+05:00

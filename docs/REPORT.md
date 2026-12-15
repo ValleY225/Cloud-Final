@@ -181,7 +181,7 @@ Pods `…-cl4g4` on `…11-132` (1a) and `…-sfthx` on `…12-196` (1b).
 - **ALB:** HTTPS (self-signed ACM) + HTTP→HTTPS; target group health check **`/readyz`**; 3/3 healthy after deploy (dashboard Fig. 9).
 - **Pod scaling:** HPA target **60%** CPU — fits **spiky** traffic (scale on CPU surge).
 - **Node scaling:** ASG target tracking CPU ~60%, capacity 2–4.
-- **Load observation:** dashboard shows request spike (~294) near 11:30 with **0** 5xx (Fig. 9). Controlled curl load drove HPA from ~4% to **~50%/60%** CPU target with ~2900 successful `/readyz` hits and zero failures (`drills/28-load-hpa.txt`). Replicas stayed at 2 (did not sustain >60% long enough to scale out); ASG node CPU stayed low.
+- **Load observation:** dashboard shows request spike (~294) near 11:30 with **0** 5xx (Fig. 9). First load drove HPA to ~50%/60% (`drills/28-load-hpa.txt`). After lowering CPU requests to 50m, a heavier spike reached **cpu: 113%/60%** and HPA scaled **2→4** replicas (`drills/30-load-after-cpu-patch.txt`); ~2800 `/readyz` OK, 0 fails.
 - **Self-healing:** ALB unhealthy-hosts alarm fired then recovered to OK (Figs. 10–13). Pod delete → replacement Running within ~25s (`drills/29-pod-self-heal.json`).
 - **HTTPS:** ADR-002 self-signed.
 - **Presigned URL:** S3 object download returned **200**, then **403 Request has expired** after 5s (`drills/25-presigned-url.txt`).
