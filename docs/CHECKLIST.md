@@ -84,14 +84,14 @@ Notification email: `yerak3128@gmail.com` · **Do not run `terraform destroy`.**
 
 ### Confirm / verify ops
 
-- [ ] Confirm SNS / Budget email in **yerak3128@gmail.com** (click Confirm if pending)
+- [x] Confirm SNS / Budget email in **yerak3128@gmail.com** (ALARM→OK screenshots in `gmail/` / report figs 10–13)
 - [x] Streaming replication: replica `pg_is_in_recovery=t`, primary sees `streaming` client  
   Evidence: [`screenshots/drills/09-primary-stat-replication.json`](screenshots/drills/09-primary-stat-replication.json)
 - [x] `pg_dump` → S3 `db-backups/` + 4h timer  
   Evidence: [`screenshots/drills/07-pg-backup-timer.json`](screenshots/drills/07-pg-backup-timer.json)
 - [x] Pods across zones (labels + topologySpread)  
   Evidence: [`screenshots/drills/22-rollout-undo.json`](screenshots/drills/22-rollout-undo.json)
-- [ ] Add GitHub secret `AWS_ROLE_ARN` = `arn:aws:iam::018326345020:role/ci-yerassyl-kaiypov-4069-gha-role`, push `main`, green Actions
+- [x] GitHub secret `AWS_ROLE_ARN` set; pushed `main` (CI re-run after workflow harden)
 
 ### Drills already captured (CLI evidence in `screenshots/drills/`)
 
@@ -102,13 +102,19 @@ Notification email: `yerak3128@gmail.com` · **Do not run `terraform destroy`.**
 - [x] `systemctl` / `ss` on DB + k3s nodes
 - [x] Rolling update + `kubectl rollout undo` + history
 - [x] CloudWatch dashboard resource + 4 alarms exist; log *groups* exist  
-- [ ] Ship Fluent Bit / CW agent so JSON app+PG logs actually appear (groups are empty)
-- [ ] Heavier spiky load until HPA replicas &gt; 2 and ASG scales (light load only ~8% CPU)
-- [ ] Presigned URL open + after-expiry deny screenshot
-- [ ] Alert email ALARM→OK screenshot from Gmail
-- [ ] Logs Insights query by `request_id` (needs log ingestion)
-- [ ] Zone-failure drill (destructive — ask before)
-- [ ] DB failover drill (destructive — ask before)
+- [x] JSON app (+ sample PG) logs shipped to CloudWatch log groups  
+  Evidence: [`screenshots/drills/26-pod-logs-ssm.json`](screenshots/drills/26-pod-logs-ssm.json), [`27-logs-insights-request-id.json`](screenshots/drills/27-logs-insights-request-id.json)
+- [x] Spiky load: HPA rose to **~50%/60%**; replicas stayed at 2 (threshold not crossed long enough for scale-out)  
+  Evidence: [`screenshots/drills/28-load-hpa.txt`](screenshots/drills/28-load-hpa.txt), [`30-load-after-cpu-patch.txt`](screenshots/drills/30-load-after-cpu-patch.txt)
+- [x] Presigned URL: HTTP 200 then after 5s expiry **403 Request has expired**  
+  Evidence: [`screenshots/drills/25-presigned-url.txt`](screenshots/drills/25-presigned-url.txt)
+- [x] Alert email ALARM→OK from Gmail (report figs 10–13)
+- [x] Logs Insights query by `request_id=drill-07ae12825d75`  
+  Evidence: [`screenshots/drills/27-logs-insights-request-id.json`](screenshots/drills/27-logs-insights-request-id.json)
+- [x] Pod self-heal (delete pod → replacement Running)  
+  Evidence: [`screenshots/drills/29-pod-self-heal.json`](screenshots/drills/29-pod-self-heal.json)
+- [ ] Zone-failure drill (destructive — deferred for live defence)
+- [ ] DB failover drill (destructive — deferred for live defence)
 
 ### Report
 

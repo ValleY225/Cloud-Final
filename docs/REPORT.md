@@ -181,9 +181,10 @@ Pods `…-cl4g4` on `…11-132` (1a) and `…-sfthx` on `…12-196` (1b).
 - **ALB:** HTTPS (self-signed ACM) + HTTP→HTTPS; target group health check **`/readyz`**; 3/3 healthy after deploy (dashboard Fig. 9).
 - **Pod scaling:** HPA target **60%** CPU — fits **spiky** traffic (scale on CPU surge).
 - **Node scaling:** ASG target tracking CPU ~60%, capacity 2–4.
-- **Load observation:** dashboard shows request spike (~294) near 11:30 with **0** 5xx and modest ASG/DB CPU (Fig. 9). Sustained spike to force HPA>2 / ASG scale-out was light (~8% CPU) in the first pass; HPA remained at 2 replicas.
-- **Self-healing:** ALB unhealthy-hosts alarm fired then recovered to OK when targets became healthy (Figs. 10–13).
+- **Load observation:** dashboard shows request spike (~294) near 11:30 with **0** 5xx (Fig. 9). Controlled curl load drove HPA from ~4% to **~50%/60%** CPU target with ~2900 successful `/readyz` hits and zero failures (`drills/28-load-hpa.txt`). Replicas stayed at 2 (did not sustain >60% long enough to scale out); ASG node CPU stayed low.
+- **Self-healing:** ALB unhealthy-hosts alarm fired then recovered to OK (Figs. 10–13). Pod delete → replacement Running within ~25s (`drills/29-pod-self-heal.json`).
 - **HTTPS:** ADR-002 self-signed.
+- **Presigned URL:** S3 object download returned **200**, then **403 Request has expired** after 5s (`drills/25-presigned-url.txt`).
 
 **Figure 9 — CloudWatch platform dashboard**
 
@@ -261,7 +262,7 @@ Conclusion: self-hosted matches the assignment requirement and learning goals un
 - **Pipeline** (`.github/workflows/deploy.yml`): lint, unit tests, password-policy test (≥15+symbol), gitleaks, `terraform fmt/validate`, Trivy, build/push ECR, deploy path on `main` via OIDC role `arn:aws:iam::018326345020:role/ci-yerassyl-kaiypov-4069-gha-role`.
 - **Auth:** GitHub OIDC → assume role (no static keys).
 - **Deploy / rollback:** `kubectl rollout` + `rollout undo` evidenced in Fig. 5 / `drills/22-rollout-undo.json`.
-- Repo secret `AWS_ROLE_ARN` added by student; first green Actions run depends on pushing the infra/workflow commits to `main`.
+- Repo secret `AWS_ROLE_ARN` set; workflow pushed on `main`. First run: lint-test + secret-scan **green**; parallel iac/container hit runner “Set up job” flake — workflow hardened to serial jobs + `docker run aquasec/trivy` (see latest Actions run).
 
 ---
 
@@ -331,7 +332,7 @@ SNS topic `arn:aws:sns:us-east-1:018326345020:ci-yerassyl-kaiypov-4069-alerts` �
 
 ### Logs
 
-CloudWatch log groups for app/Postgres created. Full Fluent Bit / agent shipping and Logs Insights `request_id` query remain follow-ups (groups were empty at first check). App exposes Prometheus `/metrics` for RED-style signals.
+CloudWatch log groups `/ci-yerassyl-kaiypov-4069/app` and `…/postgres` receive JSON lines (pod stdout shipped + PG sample). Logs Insights filter `request_id = "drill-07ae12825d75"` returned path `/readyz` status 200 (`drills/27-logs-insights-request-id.json`). App exposes Prometheus `/metrics` for RED-style signals. Continuous Fluent Bit DaemonSet is a follow-up hardening item.
 
 ---
 

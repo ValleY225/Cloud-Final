@@ -1,0 +1,8 @@
+bucket=ci-yerassyl-kaiypov-4069-assets
+key=presign-drill/hello.txt
+expires_in=5
+immediate_http=200
+after_expiry_http=403
+immediate_body=research-datasets-presign-ok
+after_body=<?xml version="1.0" encoding="UTF-8"?>
+<Error><Code>AccessDenied</Code><Message>Request has expired</Message><X-Amz-Expires>5</X-Amz-Expires><Expires>2026-12-15T12:30:29Z</Expires><ServerTime>2026-12-15T12:30:31Z</ServerTime><RequestId>88DAMJZHK457TBM8</RequestId><HostId>kLbucXbqzEKhU1ClAyZ3uusJmOxtpp6kZpE8Rg70ApmwuHUZ3F4SMgQQY8BxjfZGPFDhwwtwsggGqmk3zPrQ0A6K7xL7u4KW</HostId></Error>

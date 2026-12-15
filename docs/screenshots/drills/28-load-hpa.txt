@@ -1,0 +1,18 @@
+load start 2026-12-15T17:31:00.3638160+05:00
+--- mid-load ---
+NAME                REFERENCE                      TARGETS        MINPODS   MAXPODS   REPLICAS   AGE research-datasets   Deployment/research-datasets   cpu: 50%/60%   2         6         2          137m NAME                                READY   STATUS    RESTARTS   AGE   IP          NODE                           NOMINATED NODE   READINESS GATES research-datasets-6b5c57b84-cl4g4   1/1     Running   0          61m   10.42.1.5   ip-10-68-11-132.ec2.internal   <none>           <none> research-datasets-6b5c57b84-sfthx   1/1     Running   0          62m   10.42.2.6   ip-10-68-12-196.ec2.internal   <none>           <none> NAME                           CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)    ip-10-68-11-132.ec2.internal   51m          2%       707Mi           37%          ip-10-68-11-7.ec2.internal     48m          2%       996Mi           52%          ip-10-68-12-196.ec2.internal   95m          4%       777Mi           40%          
+worker ok=243 fail=0
+worker ok=243 fail=0
+worker ok=243 fail=0
+worker ok=243 fail=0
+worker ok=243 fail=0
+worker ok=243 fail=0
+worker ok=243 fail=0
+worker ok=243 fail=0
+worker ok=242 fail=0
+worker ok=243 fail=0
+worker ok=243 fail=0
+worker ok=243 fail=0
+--- after-load ---
+NAME                REFERENCE                      TARGETS        MINPODS   MAXPODS   REPLICAS   AGE research-datasets   Deployment/research-datasets   cpu: 47%/60%   2         6         2          139m NAME                                READY   STATUS    RESTARTS   AGE   IP          NODE                           NOMINATED NODE   READINESS GATES research-datasets-6b5c57b84-cl4g4   1/1     Running   0          63m   10.42.1.5   ip-10-68-11-132.ec2.internal   <none>           <none> research-datasets-6b5c57b84-sfthx   1/1     Running   0          63m   10.42.2.6   ip-10-68-12-196.ec2.internal   <none>           <none> NAME                           CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)    ip-10-68-11-132.ec2.internal   71m          3%       708Mi           37%          ip-10-68-11-7.ec2.internal     47m          2%       996Mi           52%          ip-10-68-12-196.ec2.internal   65m          3%       778Mi           40%          
+load end 2026-12-15T17:33:46.9632817+05:00

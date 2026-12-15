@@ -1,0 +1,47 @@
+{
+  "queryLanguage": "CWLI",
+  "results": [
+    [
+      {
+        "field": "@timestamp",
+        "value": "2026-12-15 12:33:58.397"
+      },
+      {
+        "field": "request_id",
+        "value": "drill-07ae12825d75"
+      },
+      {
+        "field": "path",
+        "value": "/readyz"
+      },
+      {
+        "field": "status",
+        "value": "200"
+      },
+      {
+        "field": "@ptr",
+        "value": "hotstore:MDE4MzI2MzQ1MDIwOi9jaS15ZXJhc3N5bC1rYWl5cG92LTQwNjkvYXBwHzE3OTczMzgwMzYfMTc5NzMzODAzNjc0MB8yOTQwNTg4NTU4NDcwMTYyNTU4HzQ4HzE3OTczMzgwMzgzOTc="
+      }
+    ]
+  ],
+  "statistics": {
+    "recordsMatched": 1.0,
+    "recordsScanned": 50.0,
+    "estimatedRecordsSkipped": 0.0,
+    "bytesScanned": 11531.0,
+    "estimatedBytesSkipped": 0.0,
+    "logGroupsScanned": 1.0
+  },
+  "status": "Complete",
+  "ResponseMetadata": {
+    "RequestId": "d8a0ad42-46b3-4825-acbd-92c86e3dce2c",
+    "HTTPStatusCode": 200,
+    "HTTPHeaders": {
+      "x-amzn-requestid": "d8a0ad42-46b3-4825-acbd-92c86e3dce2c",
+      "content-type": "application/x-amz-json-1.1",
+      "content-length": "592",
+      "date": "Tue, 15 Dec 2026 12:34:02 GMT"
+    },
+    "RetryAttempts": 0
+  }
+}
