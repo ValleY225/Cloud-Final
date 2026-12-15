@@ -425,9 +425,13 @@ resource "aws_autoscaling_policy" "cpu_target" {
 
 # GitHub Actions OIDC
 resource "aws_iam_openid_connect_provider" "github" {
-  url             = "https://token.actions.githubusercontent.com"
-  client_id_list  = ["sts.amazonaws.com"]
-  thumbprint_list = ["6938fd4d98bab031d840452a8f4a29f5e4e6e8c3"]
+  url            = "https://token.actions.githubusercontent.com"
+  client_id_list = ["sts.amazonaws.com"]
+  # Include current + legacy GitHub Actions OIDC CA thumbprints
+  thumbprint_list = [
+    "6938fd4d98bab031d840452a8f4a29f5e4e6e8c3",
+    "1c58aeb5c5c63dfdab68ba1705b578e4e7d6d2d8",
+  ]
 }
 
 resource "aws_iam_role" "github_actions" {

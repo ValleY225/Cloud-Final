@@ -82,13 +82,26 @@ jobs:
     if: github.ref == 'refs/heads/main' && github.event_name == 'push'
     needs: [lint-test, secret-scan, iac-scan, container]
     runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
     steps:
       - uses: actions/checkout@v4
+      - name: Ensure AWS_ROLE_ARN secret exists
+        env:
+          ROLE: ${{ secrets.AWS_ROLE_ARN }}
+        run: |
+          if [ -z "$ROLE" ]; then
+            echo "::error::Repo secret AWS_ROLE_ARN is empty. Set it to arn:aws:iam::018326345020:role/ci-yerassyl-kaiypov-4069-gha-role"
+            exit 1
+          fi
+          echo "AWS_ROLE_ARN is set (chars=${#ROLE})"
       - name: Configure AWS credentials (OIDC)
         uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
           aws-region: ${{ env.AWS_REGION }}
+          audience: sts.amazonaws.com
       - uses: aws-actions/amazon-ecr-login@v2
         id: ecr
       - name: Build and push

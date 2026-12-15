@@ -1,10 +1,9 @@
-# Starting point only: lint + tests. Extending it (build, security scans,
-# push to a registry, deploy, rollback) is part of your project.
+# Template starter — disabled on push to avoid duplicate green noise.
+# Full pipeline lives in deploy.yml (CI/CD).
 name: ci
 
 on:
-  push:
-    branches: [main]
+  workflow_dispatch:
   pull_request:
 
 permissions:
