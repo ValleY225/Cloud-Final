@@ -1,0 +1,8 @@
+﻿ALB URL: https://ci-yerassyl-kaiypov-4069-alb-1975724848.us-east-1.elb.amazonaws.com
+healthz: OK
+readyz: ready db+storage
+home: Research datasets / Yerassyl Kaiypov (4069)
+k3s server target: healthy
+budget email: yerak3128@gmail.com
+SNS: yerak3128@gmail.com (confirmed)
+timestamp: 2026-12-15T15:16:40.1604315+05:00

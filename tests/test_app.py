@@ -64,8 +64,22 @@ def test_password_checker(client):
     weak = client.post("/api/admin/check-password", json={"password": "password"}).json()
     assert weak["ok"] is False
     assert weak["rules"]["not_common"] is False
-    assert check_password("Str0ng!Passw0rd#2026")["ok"] is True
-    assert check_password("Short1!", min_length=12)["rules"]["min_length"] is False
+    # Variant policy: min length 15 + symbol required
+    assert check_password("Str0ng!Passw0rd#2026", min_length=15)["ok"] is True
+    assert check_password("Short1!Abcd", min_length=15)["rules"]["min_length"] is False
+    assert check_password("LongEnoughPass1", min_length=15)["rules"]["has_symbol"] is False
+
+
+def test_password_policy_variant_min_15(client):
+    """Variant from lab extract: minimum length 15 and symbol required."""
+    weak = client.post("/api/admin/check-password", json={"password": "Short1!Ab"}).json()
+    assert weak["ok"] is False
+    assert weak["min_length"] == 15
+    strong = client.post(
+        "/api/admin/check-password",
+        json={"password": "ResearchDataset!42"},
+    ).json()
+    assert strong["ok"] is True
 
 
 def test_secret_key_required(monkeypatch):

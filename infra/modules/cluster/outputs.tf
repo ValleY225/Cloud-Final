@@ -1,0 +1,9 @@
+output "alb_dns_name" { value = aws_lb.app.dns_name }
+output "alb_arn" { value = aws_lb.app.arn }
+output "alb_zone_id" { value = aws_lb.app.zone_id }
+output "target_group_arn" { value = aws_lb_target_group.app.arn }
+output "k3s_server_id" { value = aws_instance.k3s_server.id }
+output "k3s_server_private_ip" { value = aws_instance.k3s_server.private_ip }
+output "worker_asg_name" { value = aws_autoscaling_group.k3s_workers.name }
+output "oidc_role_arn" { value = aws_iam_role.github_actions.arn }
+output "acm_certificate_arn" { value = aws_acm_certificate.self_signed.arn }

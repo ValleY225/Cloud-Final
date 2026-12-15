@@ -18,3 +18,8 @@ data/
 # keys
 *.pem
 *.key
+
+# generated report html
+docs/REPORT.html
+docs/_build_report_pdf.py
+

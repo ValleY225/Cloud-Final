@@ -1,0 +1,85 @@
+﻿{
+  "alarm_names": {
+    "sensitive": false,
+    "type": [
+      "tuple",
+      [
+        "string",
+        "string",
+        "string",
+        "string"
+      ]
+    ],
+    "value": [
+      "ci-yerassyl-kaiypov-4069-cpu-gt-60",
+      "ci-yerassyl-kaiypov-4069-5xx-gt-20",
+      "ci-yerassyl-kaiypov-4069-unhealthy-hosts",
+      "ci-yerassyl-kaiypov-4069-db-disk-gt-80"
+    ]
+  },
+  "alb_dns_name": {
+    "sensitive": false,
+    "type": "string",
+    "value": "ci-yerassyl-kaiypov-4069-alb-1975724848.us-east-1.elb.amazonaws.com"
+  },
+  "alb_url": {
+    "sensitive": false,
+    "type": "string",
+    "value": "https://ci-yerassyl-kaiypov-4069-alb-1975724848.us-east-1.elb.amazonaws.com"
+  },
+  "bucket_name": {
+    "sensitive": false,
+    "type": "string",
+    "value": "ci-yerassyl-kaiypov-4069-assets"
+  },
+  "dashboard_name": {
+    "sensitive": false,
+    "type": "string",
+    "value": "ci-yerassyl-kaiypov-4069-platform"
+  },
+  "db_primary_private_ip": {
+    "sensitive": false,
+    "type": "string",
+    "value": "10.68.21.125"
+  },
+  "db_replica_private_ip": {
+    "sensitive": false,
+    "type": "string",
+    "value": "10.68.22.58"
+  },
+  "ecr_repository_url": {
+    "sensitive": false,
+    "type": "string",
+    "value": "018326345020.dkr.ecr.us-east-1.amazonaws.com/ci-yerassyl-kaiypov-4069-app"
+  },
+  "github_actions_role_arn": {
+    "sensitive": false,
+    "type": "string",
+    "value": "arn:aws:iam::018326345020:role/ci-yerassyl-kaiypov-4069-gha-role"
+  },
+  "k3s_server_id": {
+    "sensitive": false,
+    "type": "string",
+    "value": "i-0e18cae2ed7775d64"
+  },
+  "k3s_server_private_ip": {
+    "sensitive": false,
+    "type": "string",
+    "value": "10.68.11.7"
+  },
+  "secrets_name": {
+    "sensitive": true,
+    "type": "string",
+    "value": "ci-yerassyl-kaiypov-4069/app"
+  },
+  "sns_topic_arn": {
+    "sensitive": false,
+    "type": "string",
+    "value": "arn:aws:sns:us-east-1:018326345020:ci-yerassyl-kaiypov-4069-alerts"
+  },
+  "vpc_id": {
+    "sensitive": false,
+    "type": "string",
+    "value": "vpc-016feabb24b65528e"
+  }
+}

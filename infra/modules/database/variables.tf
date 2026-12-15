@@ -1,0 +1,13 @@
+variable "name_prefix" { type = string }
+variable "vpc_id" { type = string }
+variable "db_subnet_ids" { type = list(string) }
+variable "sg_db_id" { type = string }
+variable "instance_type" { type = string }
+variable "secrets_arn" { type = string }
+variable "secrets_name" { type = string }
+variable "bucket_name" { type = string }
+variable "bucket_arn" { type = string }
+variable "rpo_hours" { type = number }
+variable "backup_retention_days" { type = number }
+variable "aws_region" { type = string }
+variable "password_min_length" { type = number }

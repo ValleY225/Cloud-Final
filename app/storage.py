@@ -38,6 +38,14 @@ class S3Storage:
     def get(self, key: str) -> bytes:
         return self.client.get_object(Bucket=self.bucket, Key=key)["Body"].read()
 
+    def presigned_url(self, key: str, expires_in: int = 300) -> str:
+        """Short-lived download URL (default 5 minutes)."""
+        return self.client.generate_presigned_url(
+            "get_object",
+            Params={"Bucket": self.bucket, "Key": key},
+            ExpiresIn=expires_in,
+        )
+
     def check(self) -> bool:
         try:
             self.client.head_bucket(Bucket=self.bucket)

@@ -74,8 +74,8 @@ def load_settings() -> Settings:
         raise ConfigError(f"BUCKET is required for STORAGE_BACKEND={backend}")
 
     return Settings(
-        app_name=env("APP_NAME", "campus-app"),
-        app_owner=env("APP_OWNER", "unknown student"),
+        app_name=env("APP_NAME", "Research datasets"),
+        app_owner=env("APP_OWNER", "Yerassyl Kaiypov (4069)"),
         app_version=env("APP_VERSION", "dev"),
         git_sha=env("GIT_SHA", ""),
         db_url=db_url,
@@ -85,5 +85,5 @@ def load_settings() -> Settings:
         secret_key=secret_key,
         log_level=(env("LOG_LEVEL", "INFO") or "INFO").upper(),
         log_format=(env("LOG_FORMAT", "json") or "json").lower(),
-        password_min_length=int(env("PASSWORD_MIN_LENGTH", "12") or 12),
+        password_min_length=int(env("PASSWORD_MIN_LENGTH", "15") or 15),
     )

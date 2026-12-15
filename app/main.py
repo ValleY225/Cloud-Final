@@ -107,6 +107,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         return (
             f"<!doctype html><title>{html.escape(settings.app_name)}</title>"
             f"<h1>{html.escape(settings.app_name)}</h1>"
+            f"<p>Catalog of research datasets (title + description + optional attachment).</p>"
             f"<p>Owner: <b>{html.escape(settings.app_owner)}</b></p>"
             f"<p>Version {html.escape(settings.app_version)} · served by {html.escape(HOSTNAME)}</p>"
         )
@@ -206,6 +207,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             item = get_or_404(s, item_id)
             if not item.attachment_key:
                 raise HTTPException(404, "no attachment")
+            # Prefer short-lived S3 presigned URLs in the cloud.
+            if hasattr(storage, "presigned_url"):
+                url = storage.presigned_url(item.attachment_key, expires_in=300)
+                return JSONResponse({"url": url, "expires_in": 300, "attachment_name": item.attachment_name})
             data = storage.get(item.attachment_key)
             headers = {"content-disposition": f'attachment; filename="{item.attachment_name}"'}
             return Response(data, media_type=item.attachment_type or "application/octet-stream", headers=headers)
