@@ -87,21 +87,14 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v4
-      - name: Ensure AWS_ROLE_ARN secret exists
-        env:
-          ROLE: ${{ secrets.AWS_ROLE_ARN }}
-        run: |
-          if [ -z "$ROLE" ]; then
-            echo "::error::Repo secret AWS_ROLE_ARN is empty. Set it to arn:aws:iam::018326345020:role/ci-yerassyl-kaiypov-4069-gha-role"
-            exit 1
-          fi
-          echo "AWS_ROLE_ARN is set (chars=${#ROLE})"
       - name: Configure AWS credentials (OIDC)
         uses: aws-actions/configure-aws-credentials@v4
         with:
-          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          # Role ARN is public identity, not a secret — hardcode to avoid a mangled AWS_ROLE_ARN value.
+          role-to-assume: arn:aws:iam::018326345020:role/ci-yerassyl-kaiypov-4069-gha-role
           aws-region: ${{ env.AWS_REGION }}
           audience: sts.amazonaws.com
+          role-session-name: gha-cloud-final
       - uses: aws-actions/amazon-ecr-login@v2
         id: ecr
       - name: Build and push
