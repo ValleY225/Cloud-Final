@@ -15,6 +15,8 @@ spec:
       labels:
         app: research-datasets
     spec:
+      imagePullSecrets:
+        - name: ecr-pull
       securityContext:
         runAsNonRoot: true
         runAsUser: 10001

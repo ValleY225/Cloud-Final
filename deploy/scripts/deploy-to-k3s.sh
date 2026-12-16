@@ -42,9 +42,28 @@ stringData:
   SECRET_KEY: $(printf '%s' "$SECRET_KEY" | sed 's/"/\\"/g')
 EOF
 
+# ECR tokens last 12 hours. The nodes have no registry credential helper,
+# so each deploy refreshes a pull secret the pods can use.
+ECR_PW=$(aws ecr get-login-password --region "$REGION")
+REGISTRY_HOST="${IMAGE%%/*}"
+DOCKERCFG=$(jq -n --arg host "$REGISTRY_HOST" --arg pw "$ECR_PW" \
+  '{auths: {($host): {username: "AWS", password: $pw, auth: ("AWS:" + $pw | @base64)}}}')
+DOCKERCFG_B64=$(printf '%s' "$DOCKERCFG" | base64 -w0 2>/dev/null || printf '%s' "$DOCKERCFG" | base64 | tr -d '\n')
+cat > "$TMP/ecr-secret.yaml" <<EOF
+apiVersion: v1
+kind: Secret
+metadata:
+  name: ecr-pull
+  namespace: campus
+type: kubernetes.io/dockerconfigjson
+data:
+  .dockerconfigjson: ${DOCKERCFG_B64}
+EOF
+unset ECR_PW DOCKERCFG DOCKERCFG_B64
+
 # Pack and send via SSM
 ARCHIVE="$TMP/manifests.tgz"
-tar -C "$TMP" -czf "$ARCHIVE" namespace.yaml configmap.yaml secret.yaml deployment.yaml
+tar -C "$TMP" -czf "$ARCHIVE" namespace.yaml configmap.yaml secret.yaml ecr-secret.yaml deployment.yaml
 
 B64=$(base64 -w0 "$ARCHIVE" 2>/dev/null || base64 "$ARCHIVE" | tr -d '\n')
 
@@ -60,8 +79,9 @@ CMD_ID=$(aws ssm send-command \
     \"k3s kubectl apply -f /tmp/campus-deploy/namespace.yaml\",
     \"k3s kubectl apply -f /tmp/campus-deploy/configmap.yaml\",
     \"k3s kubectl apply -f /tmp/campus-deploy/secret.yaml\",
+    \"k3s kubectl apply -f /tmp/campus-deploy/ecr-secret.yaml\",
     \"k3s kubectl apply -f /tmp/campus-deploy/deployment.yaml\",
-    \"k3s kubectl -n campus rollout status deployment/research-datasets --timeout=180s\"
+    \"k3s kubectl -n campus rollout status deployment/research-datasets --timeout=300s\"
   ]" \
   --query 'Command.CommandId' --output text)
 
