@@ -434,6 +434,12 @@ resource "aws_iam_openid_connect_provider" "github" {
   ]
 }
 
+locals {
+  # GitHub's OIDC subject includes immutable owner and repository ids:
+  # repo:OWNER@OWNER_ID/REPO@REPO_ID:ref:refs/heads/main
+  github_oidc_sub = "repo:${split("/", var.github_org_repo)[0]}@${var.github_owner_id}/${split("/", var.github_org_repo)[1]}@${var.github_repo_id}"
+}
+
 resource "aws_iam_role" "github_actions" {
   name = "${var.name_prefix}-gha-role"
   assume_role_policy = jsonencode({
@@ -453,9 +459,9 @@ resource "aws_iam_role" "github_actions" {
         }
         StringLike = {
           "token.actions.githubusercontent.com:sub" = [
-            "repo:${var.github_org_repo}:ref:refs/heads/main",
-            "repo:${var.github_org_repo}:ref:refs/tags/*",
-            "repo:${var.github_org_repo}:pull_request",
+            "${local.github_oidc_sub}:ref:refs/heads/main",
+            "${local.github_oidc_sub}:ref:refs/tags/*",
+            "${local.github_oidc_sub}:pull_request",
           ]
         }
       }

@@ -57,11 +57,11 @@ CMD_ID=$(aws ssm send-command \
     \"echo $B64 | base64 -d > /tmp/manifests.tgz\",
     \"mkdir -p /tmp/campus-deploy && tar -xzf /tmp/manifests.tgz -C /tmp/campus-deploy\",
     \"export KUBECONFIG=/etc/rancher/k3s/k3s.yaml\",
-    \"kubectl apply -f /tmp/campus-deploy/namespace.yaml\",
-    \"kubectl apply -f /tmp/campus-deploy/configmap.yaml\",
-    \"kubectl apply -f /tmp/campus-deploy/secret.yaml\",
-    \"kubectl apply -f /tmp/campus-deploy/deployment.yaml\",
-    \"kubectl -n campus rollout status deployment/research-datasets --timeout=180s\"
+    \"k3s kubectl apply -f /tmp/campus-deploy/namespace.yaml\",
+    \"k3s kubectl apply -f /tmp/campus-deploy/configmap.yaml\",
+    \"k3s kubectl apply -f /tmp/campus-deploy/secret.yaml\",
+    \"k3s kubectl apply -f /tmp/campus-deploy/deployment.yaml\",
+    \"k3s kubectl -n campus rollout status deployment/research-datasets --timeout=180s\"
   ]" \
   --query 'Command.CommandId' --output text)
 
@@ -69,3 +69,5 @@ echo "SSM CommandId=$CMD_ID on $SERVER_ID"
 aws ssm wait command-executed --region "$REGION" --command-id "$CMD_ID" --instance-id "$SERVER_ID" || true
 aws ssm get-command-invocation --region "$REGION" --command-id "$CMD_ID" --instance-id "$SERVER_ID" \
   --query '{Status:Status,Out:StandardOutputContent,Err:StandardErrorContent}' --output json
+STATUS=$(aws ssm get-command-invocation --region "$REGION" --command-id "$CMD_ID" --instance-id "$SERVER_ID" --query Status --output text)
+test "$STATUS" = "Success"

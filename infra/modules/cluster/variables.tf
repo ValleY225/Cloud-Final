@@ -19,3 +19,5 @@ variable "ecr_repository_url" { type = string }
 variable "app_name" { type = string }
 variable "app_owner" { type = string }
 variable "github_org_repo" { type = string }
+variable "github_owner_id" { type = string }
+variable "github_repo_id" { type = string }

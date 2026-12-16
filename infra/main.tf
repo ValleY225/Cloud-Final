@@ -63,6 +63,8 @@ module "cluster" {
   app_name             = var.app_name
   app_owner            = var.app_owner
   github_org_repo      = var.github_org_repo
+  github_owner_id      = var.github_owner_id
+  github_repo_id       = var.github_repo_id
 }
 
 module "monitoring" {

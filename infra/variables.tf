@@ -118,3 +118,15 @@ variable "github_org_repo" {
   description = "GitHub org/repo for OIDC (e.g. ValleY225/Cloud-Final)"
   default     = "ValleY225/Cloud-Final"
 }
+
+variable "github_owner_id" {
+  type        = string
+  description = "GitHub user/org numeric id. Included in the OIDC sub claim."
+  default     = "196594583"
+}
+
+variable "github_repo_id" {
+  type        = string
+  description = "GitHub repository numeric id. Included in the OIDC sub claim."
+  default     = "1497482195"
+}
